@@ -209,8 +209,8 @@ All master authentication tokens are derived using 100,000 iterations of PBKDF2 
 ### 11. ⏱️ Sub-Millisecond Foreground Interceptor (< 10ms Focus Hook)
 Hooks the Windows active window manager via event-driven Win32 hooks. As soon as a protected target executable (e.g., `code.exe`, `chrome.exe`, `telegram.exe`) transitions into foreground focus, PrivaGuard intercepts the window handle in **< 10ms** and overlays a frosted glass security shield before unauthorized inputs or screen captures can execute.
 
-### 12. ⌨️ Global Emergency Panic Lock (`Ctrl+Alt+P`) & Stealth Run Dialog
-- **Global Hotkey:** Registers system-wide hotkeys through `RegisterHotKey` (`Ctrl+Alt+P` and `Ctrl+Shift+Alt+P`). Instantly locks all active foreground applications in 0.01 seconds without consuming idle CPU cycles.
+### 12. ⌨️ Global Hotkeys (`Ctrl+Alt+P` / `Ctrl+Shift+Alt+P`) & Stealth Run Dialog
+- **Global Hotkeys:** Registers system-wide hotkeys through `RegisterHotKey`: `Ctrl+Alt+P` instantly summons the PrivaGuard Dashboard, and `Ctrl+Shift+Alt+P` triggers an Instant Emergency Panic Lock in 0.01 seconds without consuming idle CPU cycles.
 - **Run Dialog Registration:** Registered into `HKCU\Software\Microsoft\Windows\CurrentVersion\App Paths` so users can instantly summon PrivaGuard by pressing `Win + R` and typing `pg` or `privaguard`.
 
 ### 13. 📂 Military-Grade AES-256 GCM File & Folder Vault
@@ -282,8 +282,8 @@ Security researchers and enterprise administrators can independently verify Priv
 
 | Shortcut | Scope | Description |
 | :--- | :--- | :--- |
-| `Ctrl + Alt + P` | System-Wide | **Instant Emergency Panic Lock** — Immediately locks all protected foreground applications. |
-| `Ctrl + Shift + Alt + P` | System-Wide | **Stealth Security Console** — Opens PrivaGuard Settings dialog. |
+| `Ctrl + Alt + P` | System-Wide | **Instant Summon Dashboard** — Brings PrivaGuard Control Center to the foreground. |
+| `Ctrl + Shift + Alt + P` | System-Wide | **Instant Emergency Panic Lock** — Immediately locks all protected foreground applications and vaults. |
 | `Win + R` → `pg` | Windows Run Dialog | Launches or brings PrivaGuard to the foreground. |
 | `Win + R` → `privaguard` | Windows Run Dialog | Canonical Windows App Path shortcut. |
 
