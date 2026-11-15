@@ -334,7 +334,7 @@ PrivaGuard operates on an offline, cryptographically signed RSA-2048 licensing m
 | :--- | :---: | :---: | :---: |
 | **Process DACL Anti-Taskkill Hook** | Included | Included | Included |
 | **Session 0 NT SCM Guardian Service** | Included | Included | Included |
-| **Protected Applications** | Up to 2 Apps | **Unlimited Apps** | **Unlimited Apps** |
+| **Protected Applications** | Up to 3 Apps | **Unlimited Apps** | **Unlimited Apps** |
 | **105dB Laptop Anti-Theft Siren** | Included | Included | Included |
 | **Silent Webcam Intruder Sentry** | Included | Included | Included |
 | **Offline Alert Outbox & Resend Email** | Included | Included | Included |
