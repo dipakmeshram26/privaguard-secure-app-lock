@@ -5,7 +5,7 @@
  ██╔═══╝ ██╔══██╗██║╚██╗ ██╔╝██╔══██║██║   ██║██║   ██║██╔══██║██╔══██╗██║  ██║
  ██║     ██║  ██║██║ ╚████╔╝ ██║  ██║╚██████╔╝╚██████╔╝██║  ██║██║  ██║██████╔╝
  ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═══╝  ╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ 
-                 [ KERNEL-HARDENED PRIVACY DEFENSE SUITE ]
+                 [ HARDENED WORKSTATION PRIVACY DEFENSE SUITE ]
 ```
 
 <div align="center">
@@ -19,7 +19,7 @@
 [![License: Source-Available Verification](https://img.shields.io/badge/License-Source--Available%20Verification-10b981?style=for-the-badge&logo=shield&logoColor=white)](LICENSE)
 [![Core Engine: 100% Verified Code](https://img.shields.io/badge/Core%20Engine-100%25%20Verified%20Code-00f0ff?style=for-the-badge&logo=github&logoColor=black)](core/)
 
-**Physical Workstation Lockdown • Dual-Process Architecture • Anti-Taskkill Immunity • Hardware Sentry**
+**Physical Workstation Lockdown • Dual-Process Architecture • Anti-Termination DACL Shield • Hardware Sentry**
 
 [Official Website](https://privaguard.tech) • [Technical Architecture](https://privaguard.tech/how-it-works.html) • [Security Features](https://privaguard.tech/features.html) • [Plans & Pricing](https://privaguard.tech) • [Waitlist](https://privaguard.tech/waitlist.html)
 
@@ -42,7 +42,7 @@
 
 ## ⚡ Overview
 
-**PrivaGuard** is a kernel-hardened physical endpoint security suite, privacy application locker, and physical theft defense engine designed specifically for modern Windows 11 and 10 workstations. Built for developers, security researchers, financial analysts, and privacy-conscious professionals, PrivaGuard prevents unauthorized individuals from accessing sensitive IDEs (VS Code), web browsers (Chrome, Edge), messaging platforms (Telegram, WhatsApp), and confidential local vaults.
+**PrivaGuard** is a hardened physical endpoint security suite, privacy application locker, and physical theft defense engine designed specifically for modern Windows 11 and 10 workstations. Built for developers, security researchers, financial analysts, and privacy-conscious professionals, PrivaGuard prevents unauthorized individuals from accessing sensitive IDEs (VS Code), web browsers (Chrome, Edge), messaging platforms (Telegram, WhatsApp), and confidential local vaults.
 
 ### The Problem With Traditional App Lockers
 Most conventional Windows app lockers run as superficial user-space processes. Anyone with physical access to your machine can bypass them in seconds by:
@@ -52,7 +52,7 @@ Most conventional Windows app lockers run as superficial user-space processes. A
 4. Unplugging the laptop charger in a public coffee shop and walking away.
 
 ### The PrivaGuard Defense
-PrivaGuard solves physical endpoint vulnerabilities by embedding into the **Windows NT Kernel Subsystem**:
+PrivaGuard solves physical endpoint vulnerabilities by enforcing low-level **Windows NT Security Descriptors & DACLs**:
 - Enforces native **Process DACL access control** that denies process termination to standard users and Administrators alike.
 - Runs an independent **Session 0 `NT AUTHORITY\SYSTEM` Guardian Service** that persists through reboots, crashes, and **Windows Safe Mode**.
 - Protects configuration files with multi-hive **HMAC-SHA256 shadow backups** that resurrect deleted settings in less than **50 milliseconds**.
@@ -117,7 +117,7 @@ To provide irrefutable proof of our **zero-telemetry, on-device privacy guarante
 
 | Capability / Defense | Verified Source Module | Cryptographic & System Guarantee |
 | :--- | :--- | :--- |
-| **Taskkill & Admin Immunity** | [`core/process_shield.py`](core/process_shield.py) | Strips `PROCESS_TERMINATE (0x0001)` via Win32 `SetKernelObjectSecurity` |
+| **Anti-Termination DACL Shield** | [`core/process_shield.py`](core/process_shield.py) | Strips `PROCESS_TERMINATE (0x0001)` via Win32 `SetKernelObjectSecurity` |
 | **Zero Cloud Telemetry & Intruder Capture** | [`core/webcam_capture.py`](core/webcam_capture.py) | Photos saved strictly to `%LOCALAPPDATA%\PrivaGuard\Intruders` (0 cloud uploads) |
 | **Windows Safe Mode Sentinel** | [`core/safeboot_guard.py`](core/safeboot_guard.py) | `GetSystemMetrics(SM_CLEANBOOT)` registry sentinel blocks diagnostic bypass |
 | **Acoustic Anti-Theft Siren** | [`core/battery_monitor.py`](core/battery_monitor.py) | AC power status telemetry triggers immediate 105dB acoustic alert on unplug |
@@ -136,8 +136,8 @@ def _get_intruder_dir() -> str:
     return intruder_dir  # 100% on-device storage, zero cloud egress
 ```
 
-#### 2. Native Windows Kernel DACL Taskkill Shield ([`core/process_shield.py`](core/process_shield.py))
-Proof that elevated Administrator `taskkill /F` commands are rejected by Windows kernel access control:
+#### 2. Native Windows Process DACL Anti-Termination Shield ([`core/process_shield.py`](core/process_shield.py))
+Proof that elevated Administrator `taskkill /F` commands are rejected by Windows access control security descriptors:
 ```python
 # Explicit DENY: PROCESS_TERMINATE (0x0001) to User, Admins, and World
 pDacl.AddAccessDeniedAce(win32security.ACL_REVISION, PROCESS_TERMINATE, sid_everyone)
@@ -166,20 +166,20 @@ PrivaGuard is engineered according to established industry security standards an
 
 ---
 
-## ⚡ The 14 Kernel-Hardened Security Modules
+## ⚡ The 14 Hardened Security Modules
 
-### 1. ⚡ Process DACL Anti-Termination Hook (Admin Taskkill Immunity)
+### 1. ⚡ Process DACL Anti-Termination Shield (Admin Taskkill Defense)
 Upon launch, PrivaGuard calls the Windows native `SetKernelObjectSecurity` API to inject a custom discretionary access control list (DACL) directly into its process handle. This explicitly strips `PROCESS_TERMINATE` (0x0001), `PROCESS_SUSPEND_RESUME` (0x0800), `WRITE_DAC`, and `WRITE_OWNER` rights from both standard users and the Administrators group. Running `taskkill /F /PID <pid>` from an elevated Administrator prompt yields:
 ```text
 ERROR: Access is denied.
 ```
 *DACL is cleanly restored only upon verified Master Password authentication on exit.*
 
-### 2. 🛡️ Windows SafeBoot Kernel Mode Sentinel
+### 2. 🛡️ Windows SafeBoot SCM Persistence Sentinel
 PrivaGuard integrates `PrivaGuardService` directly into the Windows SCM SafeBoot tree (`HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot\Minimal` and `\Network`). PrivaGuard continuously monitors `GetSystemMetrics(SM_CLEANBOOT)` (Code 67). If an unauthorized user reboots the workstation into Safe Mode, PrivaGuard launches immediately and escalates to maximum defensive lockdown posture.
 
 ### 3. 💎 50ms Config Shadow Vault & HMAC-SHA256 Resurrection
-The primary configuration file `%LOCALAPPDATA%\PrivaGuard\config.json` is hardened with NTFS DACLs (`Deny DELETE`, `Deny WRITE_DAC`). If deleted or renamed via low-level kernel bypasses, the background service's `ReadDirectoryChangesW` worker detects the tampering event in **< 1ms** and resurrects authenticated configuration data from the machine-bound HMAC-SHA256 shadow vault (`%PROGRAMDATA%\PrivaGuard\config.vault` or `HKLM`) in **< 50ms**.
+The primary configuration file `%LOCALAPPDATA%\PrivaGuard\config.json` is hardened with NTFS DACLs (`Deny DELETE`, `Deny WRITE_DAC`). If deleted or renamed while the user process is offline, the background service's `ReadDirectoryChangesW` worker detects the tampering event in **< 1ms** and resurrects authenticated configuration data from the machine-bound HMAC-SHA256 shadow vault (`%PROGRAMDATA%\PrivaGuard\config.vault` or `HKLM`) in **< 50ms**.
 
 ### 4. 🚀 True Windows NT SCM Service Architecture (Session 0)
 `PrivaGuardService.exe` operates as a true Windows NT Service under `NT AUTHORITY\SYSTEM` inside Session 0 with automatic SCM failure recovery (`actions=restart/1000/restart/1000`). It utilizes `WTSQueryUserToken` and `DuplicateTokenEx` (`session_bridge.py`) to spawn and supervise the interactive client inside active user desktop sessions.
@@ -253,7 +253,7 @@ PrivaGuard includes a background auto-updater that verifies remote `version.json
 
 ## 🧪 Penetration Verification Guide
 
-Security researchers and enterprise administrators can independently verify PrivaGuard's kernel defenses using standard Windows diagnostic tools:
+Security researchers and enterprise administrators can independently verify PrivaGuard's process and service defenses using standard Windows diagnostic tools:
 
 ### Test 1: Elevated Administrator Taskkill Bypass Test
 1. Launch PrivaGuard and lock an application.
@@ -315,7 +315,7 @@ Download the latest verified setup package directly from our official portal or 
 
 ### 2. Run Setup with Administrator Privileges
 1. Run `PrivaGuard_Setup.exe` on your Windows 11 or 10 (64-bit) workstation.
-2. The installer automatically provisions the **Session 0 Guardian Service (`PrivaGuardService`)**, registers kernel SafeBoot persistence keys, and creates desktop/Run dialog shortcuts.
+2. The installer automatically provisions the **Session 0 Guardian Service (`PrivaGuardService`)**, registers SafeBoot service persistence keys, and creates desktop/Run dialog shortcuts.
 3. Launch PrivaGuard, configure your Master Password, and select the applications you want to shield.
 
 ### System Requirements:
@@ -332,7 +332,7 @@ PrivaGuard operates on an offline, cryptographically signed RSA-2048 licensing m
 
 | Security Feature / Capability | Free / Community Tier | PRO Workstation License | Enterprise Fleet |
 | :--- | :---: | :---: | :---: |
-| **Process DACL Anti-Taskkill Hook** | Included | Included | Included |
+| **Process DACL Anti-Taskkill Shield** | Included | Included | Included |
 | **Session 0 NT SCM Guardian Service** | Included | Included | Included |
 | **Protected Applications** | Up to 3 Apps | **Unlimited Apps** | **Unlimited Apps** |
 | **105dB Laptop Anti-Theft Siren** | Included | Included | Included |
@@ -359,7 +359,7 @@ PrivaGuard is engineered on the principle of **Zero-Knowledge Endpoint Privacy**
 
 ## 🔒 Responsible Security Disclosure
 
-If you discover a potential vulnerability or security bypass in PrivaGuard's kernel hooks, DACLs, or cryptographic modules, please report it responsibly:
+If you discover a potential vulnerability or security bypass in PrivaGuard's process shields, DACLs, or cryptographic modules, please report it responsibly:
 - **Security Contact:** security@privaguard.tech
 - Please allow 48 hours for our security engineering team to analyze and acknowledge your report before public disclosure.
 
