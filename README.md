@@ -185,7 +185,7 @@ The primary configuration file `%LOCALAPPDATA%\PrivaGuard\config.json` is harden
 `PrivaGuardService.exe` operates as a true Windows NT Service under `NT AUTHORITY\SYSTEM` inside Session 0 with automatic SCM failure recovery (`actions=restart/1000/restart/1000`). It utilizes `WTSQueryUserToken` and `DuplicateTokenEx` (`session_bridge.py`) to spawn and supervise the interactive client inside active user desktop sessions.
 
 ### 5. 🔑 Offline RSA-2048 Asymmetric Cryptographic Licensing
-PrivaGuard eliminates vulnerable local registry serial keys. License payloads (`email|hwid|plan|expiry`) are digitally signed remotely using a 2048-bit RSA private key and verified locally inside the client using an embedded RSA-2048 public key (`RSASSA-PKCS1-v1_5` with SHA-256). License tokens are bound to the motherboard UUID and CPU serial via AES-256 Fernet, making blind `"is_pro": true` configuration patching mathematically impossible.
+PrivaGuard eliminates vulnerable local registry serial keys. License payloads (`email|hwid|plan|expiry`) are digitally signed remotely using a 2048-bit RSA private key and verified locally inside the client using an embedded RSA-2048 public key (`RSASSA-PKCS1-v1_5` with SHA-256). License tokens are bound to the motherboard UUID and CPU serial via authenticated Fernet, making blind `"is_pro": true` configuration patching mathematically impossible.
 
 ### 6. 🔍 Anti-Debugging & Memory Injection Shield
 PrivaGuard performs continuous active defenses against reverse-engineering and in-memory tampering:
