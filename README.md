@@ -10,6 +10,7 @@
 
 <div align="center">
 
+[![Microsoft Store: v2.0.4](https://img.shields.io/badge/Microsoft%20Store-v2.0.4%20Live-0078d4?style=for-the-badge&logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9NKLHJJ8RSZN)
 [![Platform: Windows 11 / 10](https://img.shields.io/badge/Platform-Windows%2011%20%7C%2010%20(x64)-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://privaguard.tech)
 [![Security: Process DACL Hardened](https://img.shields.io/badge/Security-Process%20DACL%20Hardened-b1ff29?style=for-the-badge&logo=shield&logoColor=black)](https://privaguard.tech)
 [![Service: Session 0 SCM](https://img.shields.io/badge/Service-Session%200%20NT%20SYSTEM-00f0ff?style=for-the-badge&logo=windows-terminal&logoColor=black)](https://privaguard.tech)
@@ -21,7 +22,7 @@
 
 **Physical Workstation Lockdown • Dual-Process Architecture • Anti-Termination DACL Shield • Hardware Sentry**
 
-[Official Website](https://privaguard.tech) • [Technical Architecture](https://privaguard.tech/how-it-works.html) • [Security Features](https://privaguard.tech/features.html) • [Plans & Pricing](https://privaguard.tech) • [Waitlist](https://privaguard.tech/waitlist.html)
+[Official Website](https://privaguard.tech) • [Download](https://privaguard.tech/download.html) • [Microsoft Store](https://apps.microsoft.com/detail/9NKLHJJ8RSZN) • [Technical Architecture](https://privaguard.tech/how-it-works.html) • [Security Features](https://privaguard.tech/features.html) • [Plans & Pricing](https://privaguard.tech/pricing.html)
 
 </div>
 
@@ -306,14 +307,21 @@ Security researchers and enterprise administrators can independently verify Priv
 
 ## 📦 Installation & Deployment
 
-PrivaGuard is distributed as a verified, standalone Windows executable installer with zero runtime dependencies.
+PrivaGuard is available in **two official editions** for Windows 10 & 11 (64-bit) — choose the one that fits your needs:
 
-### 1. Download Official Release
-Download the latest verified setup package directly from our official portal or verified GitHub release assets:
-- **Official Setup Installer:** [PrivaGuard_Setup.exe](https://privaguard.tech)
-- **Release Verification:** SHA-256 Checksums provided with every release.
+### Option 1: Microsoft Store Edition (`v2.0.4` — Recommended for Most Users)
+- **Get it on Microsoft Store:** [Install PrivaGuard from Microsoft Store](https://apps.microsoft.com/detail/9NKLHJJ8RSZN)
+- **Why choose Store:** 1-click install, **Microsoft-signed**, automatic Store updates, and zero SmartScreen or Windows 11 Smart App Control warnings.
+- **Includes:** App Locking, AES-256 Folder Vault with persistent DPAPI recovery, Windows Hello Fingerprint unlock, Intruder Webcam Selfie & Email Alerts, USB Guard, and Charger Anti-Theft Alarm.
 
-### 2. Run Setup with Administrator Privileges
+### Option 2: Standalone Installer (`PrivaGuard_Setup.exe` `v2.0.3` — Advanced System-Level Edition)
+Download the standalone installer from our [Download Page](https://privaguard.tech/download.html) or directly from [GitHub Releases](https://github.com/dipakmeshram26/privaguard-secure-app-lock/releases/latest/download/PrivaGuard_Setup.exe).
+- **Extra system-level locks (not allowed in Store sandbox):** Task Manager DACL Lock, Safe Mode (`SM_CLEANBOOT`) Protection, Password-Protected Uninstall, and File Explorer Right-Click Lock.
+- **VirusTotal Scan:** [0/68 Clean](https://www.virustotal.com/gui/file/0915309f143bae1271140bb2713045bab5afd6be71dac8084d094fa1f6771aee)
+- **SHA-256 (`PrivaGuard_Setup.exe` v2.0.3):** `0915309f143bae1271140bb2713045bab5afd6be71dac8084d094fa1f6771aee`
+- **Transparency Note:** Because `PrivaGuard_Setup.exe` is an independent installer not yet signed with a paid Code Signing certificate, Windows SmartScreen or Windows 11 Smart App Control may flag it. **We do not recommend disabling Windows security features** — if you prefer zero warnings, install the **Microsoft Store Edition** above.
+
+### Run Standalone Setup with Administrator Privileges
 1. Run `PrivaGuard_Setup.exe` on your Windows 11 or 10 (64-bit) workstation.
 2. The installer automatically provisions the **Session 0 Guardian Service (`PrivaGuardService`)**, registers SafeBoot service persistence keys, and creates desktop/Run dialog shortcuts.
 3. Launch PrivaGuard, configure your Master Password, and select the applications you want to shield.
@@ -357,6 +365,16 @@ PrivaGuard is engineered on the principle of **Zero-Knowledge Endpoint Privacy**
 
 ---
 
+## 📚 Guides & Technical Articles
+
+- **[PrivaGuard Is Now Live on the Microsoft Store (Windows 10 & 11)](https://privaguard.tech/blog/privaguard-microsoft-store-windows-11.html)** — 1-click Microsoft-signed install, persistent vault recovery, and Store vs Standalone comparison.
+- **[Why Windows SmartScreen Flags App Lockers (And How to Verify Safety)](https://privaguard.tech/blog/why-smartscreen-flags-app-lockers-safety-guide.html)** — How SmartScreen works for independent installers and how to verify SHA-256 & VirusTotal.
+- **[How PrivaGuard Blocks Task Manager & CMD Termination](https://privaguard.tech/blog/task-manager-bypass-protection.html)** — Deep dive into Process DACL hardening and Session 0 protection.
+- **[How to Lock & Encrypt Folders with AES-256 on Windows](https://privaguard.tech/blog/folder-file-vault-encryption-guide.html)** — Local AES-256 GCM encryption for sensitive files and developer secrets.
+- **[Explore All Guides on the PrivaGuard Blog →](https://privaguard.tech/blog.html)**
+
+---
+
 ## 🔒 Responsible Security Disclosure
 
 If you discover a potential vulnerability or security bypass in PrivaGuard's process shields, DACLs, or cryptographic modules, please report it responsibly:
@@ -370,6 +388,6 @@ If you discover a potential vulnerability or security bypass in PrivaGuard's pro
 **Developed by Augionix Technologies • All Rights Reserved**  
 *Defending Developer Workstations & Enterprise Privacy Worldwide.*
 
-[Official Website](https://privaguard.tech) • [Documentation](https://privaguard.tech/how-it-works.html) • [GitHub](https://github.com/dipakmeshram26/privaguard-secure-app-lock)
+[Official Website](https://privaguard.tech) • [Download](https://privaguard.tech/download.html) • [Blog](https://privaguard.tech/blog.html) • [Documentation](https://privaguard.tech/how-it-works.html) • [GitHub](https://github.com/dipakmeshram26/privaguard-secure-app-lock)
 
 </div>
